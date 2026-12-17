@@ -1,6 +1,4 @@
-import java.util.HashSet;
-import java.util.LinkedList;
-import java.util.Queue;
+import java.util.*;
 
 class Demo {
 
@@ -66,15 +64,62 @@ class Demo {
     }
 
     public static int[] distinct(int[] arr,int k){
-        HashSet<Integer> set = new HashSet<>();
+        HashMap<Integer,Integer> map = new HashMap<>();
         int res[] = new int[arr.length-k+1];
         int left =0,j=0;
         for(int i =0;i<arr.length;i++){
-            set.add(arr[i]);
+            map.put(arr[i], map.getOrDefault(arr[i], 0)+1);
             if(i-left+1 == k){
-              res[j++] = 
+              res[j++] = map.size();
+              int freq = map.get(arr[left]);
+              if(freq == 1){
+                map.remove(arr[left]);
+              }else{
+                map.put(arr[left], freq-1);
+              }
+              left++;
             }
         }
+        return res;
+    }
+
+    public static ArrayList<String> allAnagrams(String str,String p){
+         ArrayList<String> res = new ArrayList<>();
+         if(p.length() > str.length()){
+            return res;
+         }
+         HashMap<Character,Integer> map = new HashMap<>();
+         for(int i =0;i<p.length();i++){
+            map.put(p.charAt(i), map.getOrDefault(p.charAt(i),0)+1);
+         }
+
+        int left = 0;
+        int right = 0;
+        int count = p.length();
+
+        while (right < str.length()) {
+            char ch = str.charAt(right);
+
+            if(map.getOrDefault(ch, 0) > 0){
+                count --;
+            }
+
+            map.put(ch, map.getOrDefault(ch, 0) - 1);
+            right++;
+            if(right - left > p.length()){
+                char leftChar = str.charAt(left);
+                if(map.get(leftChar) >= 0){
+                    count++;
+                }
+                map.put(leftChar, map.get(leftChar)+1);
+                left++;
+            }
+
+            if(count == 0){
+                res.add(str.substring(left, right));
+            }
+        }
+        return res;
     }
     public static void print(int[] arr){
         for(int ele: arr){
@@ -94,6 +139,10 @@ class Demo {
         print(negative(new int[] {-7,2,-8,2,5,1,3}, 3));
 
         // Count Distinct Elements in Every Window
+        print(distinct(new int[] {7,1,2,2,3}, 3));
+         print(distinct(new int[] {7,1,2,4,3}, 3));
 
+        //  Find all anagrams in a string 
+        System.out.println(allAnagrams("abcabcbac", "abc"));
     }
 }
