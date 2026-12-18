@@ -121,6 +121,118 @@ class Demo {
         }
         return res;
     }
+
+    public static int[] sum(int[] arr,int target){
+        int left =0;
+        int sum = 0;
+        int res[] = new int[]{-1,-1};
+        for(int i = 0;i<arr.length;i++){
+          sum += arr[i];
+            
+            while (sum >= target && left<= i) {
+                if(sum == target){
+                res[0] = left;
+                res[1] = i;
+            }
+                sum -= arr[left];
+                left++;
+
+            } 
+        }
+        return res;
+    }
+
+    public static String longestString(String str) {
+    String res = "";
+
+    int left = 0;
+    HashSet<Character> set = new HashSet<>();
+
+    for (int right = 0; right < str.length(); right++) {
+
+        char ch = str.charAt(right);
+
+        while (set.contains(ch)) {
+            set.remove(str.charAt(left));
+            left++;
+        }
+
+        set.add(ch);
+
+        if (right - left + 1 > res.length()) {
+            res = str.substring(left, right + 1);
+        }
+    }
+
+    return res;
+}
+
+    public static  int[] minimumSubrraySum(int[] arr,int target){
+          int left = 0,sum =0;
+          int minLength = Integer.MAX_VALUE;
+          int res[] = new int[] {-1,-1}; 
+          for(int i =0;i<arr.length;i++){
+             sum += arr[i];
+             while (sum >= target && left <= i) {
+                if(sum == target && i-left+1 < minLength){
+                    minLength = i-left+1;
+                    res[0] = left;
+                    res[1] = i;
+                }
+                sum -= arr[left];
+                left++;
+             }
+          }
+          return res;
+    }
+
+    public static int maxOnes(int[] arr) {
+
+    int maxCount = 0, count = 0;
+
+    for (int ele : arr) {
+
+        if (ele == 1) {
+            count++;
+            maxCount = Math.max(maxCount, count);
+        } else {
+            count = 0;
+        }
+    }
+
+    return maxCount;
+}
+
+    public static int fruit(int[] arr) {
+
+    int maxCount = 0;
+    int left = 0;
+
+    HashMap<Integer, Integer> map = new HashMap<>();
+
+    for (int right = 0; right < arr.length; right++) {
+
+        map.put(arr[right],
+                map.getOrDefault(arr[right], 0) + 1);
+
+        while (map.size() > 2) {
+
+            int freq = map.get(arr[left]);
+
+            if (freq == 1) {
+                map.remove(arr[left]);
+            } else {
+                map.put(arr[left], freq - 1);
+            }
+
+            left++;
+        }
+
+        maxCount = Math.max(maxCount, right - left + 1);
+    }
+
+    return maxCount;
+}
     public static void print(int[] arr){
         for(int ele: arr){
             System.out.print(ele+" ");
@@ -143,6 +255,24 @@ class Demo {
          print(distinct(new int[] {7,1,2,4,3}, 3));
 
         //  Find all anagrams in a string 
-        System.out.println(allAnagrams("abcabcbac", "abc"));
+        System.out.println(allAnagrams("abcabcbac", "abcc"));
+        System.out.println(allAnagrams("abcabcbac", "abac"));
+
+        // Subarray with given sum
+         print(sum(new int[]{9,3,4,6,1}, 10));
+
+        //  Longest substring without repeating characters 
+         System.out.println(longestString("java_programming"));
+
+        //  Minimum Size Subarray Sum
+       print(minimumSubrraySum(new int[]{4,1,3,5,2}, 7));
+
+    //    Maximum Consecutive Ones
+       System.out.println(maxOnes(new int[]{1,0,0,1,1,1,0,1,1}));
+System.out.println(maxOnes(new int[]{1, 1, 0, 1, 1, 1, 1, 0, 1}));
+    //    Fruit into Baskets 
+    // You are given an integer array fruits, where each element represents a type of fruit on a tree.
+// You have exactly 2 baskets, and each basket can hold only one type of fruit.
+        System.out.println(fruit(new int[]{1,2,2,0,0,1}));
     }
 }
