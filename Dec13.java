@@ -8,7 +8,7 @@ class Demo{
         return n * factorial(n-1);
     }
 
-    public static List printFactors(int n){
+    public static List<Integer> printFactors(int n){
         System.out.println("Factors of "+n+" are : ");
         ArrayList<Integer> res = new ArrayList<>();
         for(int i = 1;i<=n/2;i++){
